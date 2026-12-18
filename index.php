@@ -4,10 +4,6 @@ if (isset($_SESSION['login']) && isset($_SESSION['role'])) {
     header("Location: " . $_SESSION['role'] . "/index.php");
     exit;
 }
-require_once 'config.php';
-$db = new Database();
-$publik = $db->tampil_data("SELECT * FROM unit WHERE status='Tersedia' LIMIT 3");
-
 ?>
 <!doctype html>
 <html lang="id">
@@ -15,6 +11,7 @@ $publik = $db->tampil_data("SELECT * FROM unit WHERE status='Tersedia' LIMIT 3")
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SIRENKA | Sewa Kamera & Lensa</title>
+  <<link rel="icon" href="assets/img/logo.jpg" type="image/jpeg">
   <link rel="stylesheet" href="assets/css/adminlte.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 </head>
@@ -75,29 +72,6 @@ $publik = $db->tampil_data("SELECT * FROM unit WHERE status='Tersedia' LIMIT 3")
   </div>
 </div>
 
-<section class="container py-4">
-  <h2 class="mb-3">Unit yang Tersedia</h2>
-  <div class="row g-3">
-    <?php foreach ($publik as $p): ?>
-    <div class="col-md-4">
-      <div class="card h-100 shadow-sm">
-        <img src="assets/img/unit/<?= $p['foto'] ?>"
-             class="card-img-top" style="height:160px;object-fit:cover;"
-             alt="<?= $p['nama_unit'] ?>">
-        <div class="card-body">
-          <h5 class="card-title"><?= $p['nama_unit'] ?></h5>
-          <p class="text-primary mb-0">
-            Rp <?= number_format($p['harga_per_hari']) ?>/hari
-          </p>
-        </div>
-      </div>
-    </div>
-    <?php endforeach; ?>
-  </div>
-  <a href="login.php" class="btn btn-primary mt-3">
-    Login untuk menyewa
-  </a>
-</section>
 
 <footer class="bg-white border-top py-4 text-center text-secondary small">
   SIRENKA &copy; 2026 — Tugas Akhir Pemrograman Web
