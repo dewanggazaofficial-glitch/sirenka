@@ -1,6 +1,26 @@
 <?php
 $id   = isset($_GET['id']) ? $_GET['id'] : '';
 $data = $id ? $db->detail_data("SELECT * FROM unit WHERE id_unit=$id") : null;
+if (isset($_POST['simpan'])) {
+    $kode  = $db->escape($_POST['kode_unit']);
+    $nama  = $db->escape($_POST['nama_unit']);
+    $kat   = $db->escape($_POST['kategori']);
+    $spek  = $db->escape($_POST['spesifikasi']);
+    $harga = $db->escape($_POST['harga_per_hari']);
+    $stat  = $db->escape($_POST['status']);
+
+    if ($id == '') {
+        $db->query("INSERT INTO unit (kode_unit, nama_unit, kategori, spesifikasi, harga_per_hari, status)
+                    VALUES ('$kode', '$nama', '$kat', '$spek', '$harga', '$stat')");
+    } else {
+        $db->query("UPDATE unit SET kode_unit='$kode', nama_unit='$nama', kategori='$kat',
+                    spesifikasi='$spek', harga_per_hari='$harga', status='$stat'
+                    WHERE id_unit=$id");
+    }
+
+    header("Location: index.php?p=unit");
+    exit;
+}
 ?>
 
 <div class="card">
