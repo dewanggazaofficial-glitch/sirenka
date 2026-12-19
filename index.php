@@ -11,7 +11,7 @@ if (isset($_SESSION['login']) && isset($_SESSION['role'])) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SIRENKA | Sewa Kamera & Lensa</title>
-  <<link rel="icon" href="assets/img/logo.jpg" type="image/jpeg">
+  <link rel="icon" href="assets/img/logo.jpg" type="image/jpeg">
   <link rel="stylesheet" href="assets/css/adminlte.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 </head>

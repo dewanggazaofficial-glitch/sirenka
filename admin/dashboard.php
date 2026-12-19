@@ -42,14 +42,18 @@ $riwayat = $db->tampil_data("SELECT t.kode_booking, u.nama, un.nama_unit, t.tota
     <div class="card">
       <div class="card-header"><h3 class="card-title">Booking Terbaru</h3></div>
       <div class="card-body table-responsive p-0">
-        <table class="table table-hover">
+        <table class="table table-hover table-sm small" style="min-width:680px;">
           <thead><tr><th>Kode</th><th>Pelanggan</th><th>Unit</th><th>Total</th><th>Status</th></tr></thead>
           <tbody>
           <?php foreach ($riwayat as $r): ?>
             <tr>
-              <td><?= $r['kode_booking'] ?></td>
+              <td style="max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                  <?= $r['kode_booking'] ?>
+              </td>
               <td><?= $r['nama'] ?></td>
-              <td><?= $r['nama_unit'] ?></td>
+              <td style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                  <?= $r['nama_unit'] ?>
+              </td>
               <td>Rp <?= number_format($r['total_biaya']) ?></td>
               <td><?= $r['status_sewa'] ?></td>
             </tr>

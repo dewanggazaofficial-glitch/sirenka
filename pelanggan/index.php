@@ -122,18 +122,11 @@ $p = isset($_GET['p']) ? $_GET['p'] : 'katalog';
 <nav class="app-header navbar navbar-expand bg-body">
   <div class="container-fluid">
     <ul class="navbar-nav">
-      <li class="nav-item">
-        <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button">
-          <i class="bi bi-list"></i>
-        </a>
-      </li>
-      <li class="nav-item d-none d-md-block">
-        <a href="index.php" class="nav-link"><i class="bi bi-house me-1"></i>Beranda</a>
-      </li>
-      <li class="nav-item d-none d-md-block">
+      
+      <li class="nav-item ">
         <a href="index.php?p=katalog" class="nav-link <?= ($p=='katalog')?'active':'' ?>">Katalog</a>
     </li>
-      <li class="nav-item d-none d-md-block">
+      <li class="nav-item ">
         <a href="index.php?p=riwayat" class="nav-link <?= ($p=='riwayat')?'active':'' ?>">Riwayat</a>
       </li>
     </ul>
